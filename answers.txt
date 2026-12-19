@@ -1,0 +1,5 @@
+# Mẫu danh sách câu trả lời theo thứ tự (mỗi dòng hoặc mỗi đoạn ngăn cách bởi --- là 1 câu)
+# Bạn có thể sửa file này hoặc nhập trực tiếp câu trả lời vào cửa sổ dòng lệnh khi chạy tool.
+Tôi đã đọc kỹ nội dung từ đầu đến cuối trang và nắm được các ý chính được trình bày.
+---
+Nội dung này giúp tôi hiểu rõ hơn về quy trình và các yêu cầu cần thực hiện trong bài học.

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Đọc Thử Nghiệm - Auto Web Reader</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+    .status-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 24px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      font-size: 15px;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #334155;
+    }
+    .badge.ok {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .container {
+      max-width: 820px;
+      margin: 32px auto;
+      background: #ffffff;
+      padding: 36px 42px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    h1 { color: #0f172a; margin-top: 0; }
+    h2 { color: #1e40af; margin-top: 36px; }
+    .answer-box {
+      margin-top: 40px;
+      padding: 24px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      margin-top: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 16px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: not-allowed;
+      background: #94a3b8;
+      color: #ffffff;
+    }
+    button.ready {
+      background: #16a34a;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <div><strong>Trạng thái đọc:</strong></div>
+    <div>Cuộn trang: <span id="scrollBadge" class="badge">Chưa cuộn hết</span></div>
+    <div>Thời gian: <span id="timeBadge" class="badge">0 / 5 giây</span></div>
+    <div>Câu trả lời: <span id="answerBadge" class="badge">Chưa nhập</span></div>
+  </div>
+
+  <div class="container">
+    <h1>Bài đọc thử nghiệm: Quy trình kiểm tra tự động</h1>
+    <p>Đây là trang mô phỏng yêu cầu đọc từ đầu đến cuối trang, đảm bảo đủ thời gian tối thiểu và nhập câu trả lời tiếng Việt có dấu trước khi được phép chuyển sang trang tiếp theo.</p>
+
+    <h2>Phần 1: Tổng quan nội dung</h2>
+    <p>Trong quá trình đọc tài liệu trực tuyến, hệ thống thường ghi nhận hai yếu tố chính: thao tác cuộn trang của người dùng từ trên xuống dưới và tổng thời gian lưu lại trên trang.</p>
+    <p>Khi công cụ hoạt động, trình duyệt sẽ cuộn từng đoạn nhỏ với tốc độ tự nhiên thay vì nhảy thẳng xuống cuối trang, giúp các sự kiện lắng nghe cuộn trang hoạt động ổn định.</p>
+
+    <h2>Phần 2: Yêu cầu về tốc độ và độ chính xác</h2>
+    <p>Khi trang yêu cầu nhập câu trả lời bằng tiếng Việt, công cụ sẽ gõ từng ký tự theo chuẩn Unicode NFC với độ trễ ngẫu nhiên giữa các phím, đảm bảo đúng chính tả, dấu câu và ngữ pháp tiếng Việt.</p>
+    <p>Nút chuyển sang trang tiếp theo sẽ tự động mở khóa khi đủ cả ba điều kiện: đã cuộn đến cuối trang, đã đọc đủ thời gian tối thiểu và đã nhập câu trả lời.</p>
+
+    <h2>Phần 3: Kiểm soát của người dùng</h2>
+    <p>Sau khi hoàn thành nhiệm vụ trên trang hiện tại, công cụ sẽ dừng lại để bạn kiểm tra lại nội dung đã điền và tự bấm chuyển sang trang kế tiếp theo ý muốn.</p>
+    <p>Cuộn tiếp xuống dưới để tới phần nhập câu trả lời...</p>
+    <div style="height: 450px; display: flex; align-items: center; justify-content: center; color: #64748b; border: 1px dashed #cbd5e1; border-radius: 8px; margin: 24px 0;">
+      (Khoảng nội dung dài để quan sát quá trình cuộn trang mượt mà)
+    </div>
+
+    <div class="answer-box">
+      <label for="answerInput"><strong>Câu hỏi:</strong> Hãy tóm tắt ngắn gọn nội dung bạn vừa đọc ở trên:</label>
+      <textarea id="answerInput" placeholder="Tool sẽ tự động gõ câu trả lời tiếng Việt vào đây..."></textarea>
+      <br />
+      <button id="nextBtn" disabled onclick="alert('Bạn đã bấm sang trang tiếp theo thành công!')">
+        Sang trang tiếp theo (Chưa đủ điều kiện)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let scrolledBottom = false;
+    let secondsElapsed = 0;
+    const minSeconds = 5;
+
+    const scrollBadge = document.getElementById("scrollBadge");
+    const timeBadge = document.getElementById("timeBadge");
+    const answerBadge = document.getElementById("answerBadge");
+    const answerInput = document.getElementById("answerInput");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function updateState() {
+      const hasAnswer = answerInput.value.trim().length > 0;
+      answerBadge.textContent = hasAnswer ? "Đã nhập" : "Chưa nhập";
+      answerBadge.className = hasAnswer ? "badge ok" : "badge";
+
+      const ready = scrolledBottom && secondsElapsed >= minSeconds && hasAnswer;
+      nextBtn.disabled = !ready;
+      nextBtn.className = ready ? "ready" : "";
+      nextBtn.textContent = ready
+        ? "Sang trang tiếp theo (Đã đủ điều kiện - Sẵn sàng bấm!)"
+        : "Sang trang tiếp theo (Chưa đủ điều kiện)";
+    }
+
+    window.addEventListener("scroll", () => {
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 20) {
+        scrolledBottom = true;
+        scrollBadge.textContent = "Đã cuộn tới cuối";
+        scrollBadge.className = "badge ok";
+        updateState();
+      }
+    });
+
+    setInterval(() => {
+      secondsElapsed += 1;
+      timeBadge.textContent = `${secondsElapsed} / ${minSeconds} giây`;
+      if (secondsElapsed >= minSeconds) {
+        timeBadge.className = "badge ok";
+      }
+      updateState();
+    }, 1000);
+
+    answerInput.addEventListener("input", updateState);
+  </script>
+</body>
+</html>

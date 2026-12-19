@@ -1,0 +1,21 @@
+{
+  "start_url": "about:blank",
+  "wait_for_login_on_start": false,
+  "min_read_seconds": 30,
+  "max_read_seconds": 45,
+  "scroll": {
+    "step_px_min": 250,
+    "step_px_max": 450,
+    "delay_sec_min": 0.4,
+    "delay_sec_max": 1.1
+  },
+  "selectors": {
+    "answer_input": "textarea:visible, input[type='text']:visible, [contenteditable='true']:visible"
+  },
+  "answer": {
+    "answers_file": "answers.txt",
+    "typing_delay_ms_min": 25,
+    "typing_delay_ms_max": 75
+  },
+  "profile_dir": "browser_profile"
+}
